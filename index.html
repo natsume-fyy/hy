@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黄莹 - Product Manager</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap');
+
+  :root {
+    --pink: #ff69b4;
+    --blue: #4169e1;
+    --yellow: #ffd700;
+    --black: #111;
+    --gray: #f0f0f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--gray);
+    color: var(--black);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ===== 导航 ===== */
+  .nav {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    border: 3px solid var(--black);
+    border-radius: 50px;
+    padding: 14px 32px;
+    display: flex;
+    gap: 8px;
+    z-index: 1000;
+    box-shadow: 5px 5px 0px var(--black);
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  .nav a {
+    text-decoration: none;
+    color: var(--black);
+    transition: all 0.2s;
+    padding: 8px 16px;
+    border-radius: 24px;
+    position: relative;
+  }
+
+  .nav a:hover {
+    background: var(--pink);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 3px 3px 0px var(--black);
+  }
+
+  .nav .logo {
+    font-weight: 900;
+    font-size: 16px;
+    margin-right: 12px;
+    padding: 8px 16px;
+    background: var(--black);
+    color: #fff;
+    border-radius: 24px;
+  }
+
+  /* ===== 通用页面容器 ===== */
+  .page {
+    min-height: 100vh;
+    padding: 120px 48px 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .section-num {
+    display: inline-block;
+    background: var(--yellow);
+    border: 3px solid var(--black);
+    box-shadow: 3px 3px 0px var(--black);
+    padding: 4px 14px;
+    font-size: 14px;
+    font-weight: 900;
+    margin-bottom: 16px;
+    transform: rotate(-2deg);
+  }
+
+  .section-title {
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 20px;
+    font-weight: 700;
+    color: #555;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 3px dashed var(--black);
+    display: inline-block;
+  }
+
+  .highlight {
+    background: var(--yellow);
+    padding: 0 6px;
+    border: 2px solid var(--black);
+    box-shadow: 2px 2px 0px var(--black);
+    font-weight: 900;
+  }
+
+  /* ===== HERO 首页 ===== */
+  #home {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    min-height: 100vh;
+  }
+
+  .hero-text { flex: 1; }
+
+  .hero-text h1 {
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  .hero-text .name {
+    background: var(--pink);
+    color: #fff;
+    padding: 0 16px;
+    border: 4px solid var(--black);
+    box-shadow: 5px 5px 0px var(--black);
+    display: inline-block;
+    transform: rotate(-1deg);
+  }
+
+  .hero-text .year {
+    background: var(--blue);
+    color: #fff;
+    padding: 0 16px;
+    border: 4px solid var(--black);
+    box-shadow: 5px 5px 0px var(--black);
+    display: inline-block;
+    transform: rotate(1deg);
+  }
+
+  .hero-info {
+    margin-top: 32px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #444;
+    border-left: 5px solid var(--black);
+    padding-left: 20px;
+    line-height: 2;
+  }
+
+  .hero-photo-wrap {
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .hero-photo-wrap::before {
+    content: '✦';
+    position: absolute;
+    top: -24px;
+    right: -24px;
+    font-size: 56px;
+    color: var(--pink);
+    animation: spin 5s linear infinite;
+    z-index: 10;
+    text-shadow: 2px 2px 0px var(--black);
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .hero-photo {
+    width: 320px;
+    height: 400px;
+    object-fit: cover;
+    border: 5px solid var(--black);
+    border-radius: 28px;
+    box-shadow: 10px 10px 0px var(--black);
+    background: #fff;
+    display: block;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .hero-photo:hover {
+    transform: translate(-6px, -6px) rotate(-2deg);
+    box-shadow: 16px 16px 0px rgba(255, 105, 180, 0.4);
+  }
+
+  /* ===== 关于我 ===== */
+  .tag-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 40px;
+  }
+
+  .tag-card {
+    background: #fff;
+    border: 4px solid var(--black);
+    border-radius: 20px;
+    padding: 32px 28px;
+    box-shadow: 7px 7px 0px var(--black);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tag-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 6px;
+    background: var(--pink);
+    border-bottom: 3px solid var(--black);
+  }
+
+  .tag-card:nth-child(2)::before { background: var(--blue); }
+  .tag-card:nth-child(3)::before { background: var(--yellow); }
+
+  .tag-card:hover {
+    transform: translate(-5px, -5px);
+    box-shadow: 12px 12px 0px var(--black);
+  }
+
+  .tag-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .tag-card h3 {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  .tag-card p {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.7;
+    font-weight: 700;
+  }
+
+  /* ===== 产品经历 ===== */
+  .timeline {
+    position: relative;
+    padding-left: 60px;
+    margin-top: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--black) 0px,
+      var(--black) 12px,
+      transparent 12px,
+      transparent 24px
+    );
+    border-radius: 2px;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+    animation: fadeInLeft 0.8s ease-out both;
+  }
+
+  .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+  .timeline-item:nth-child(2) { animation-delay: 0.3s; }
+
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -48px;
+    top: 8px;
+    width: 20px;
+    height: 20px;
+    background: var(--pink);
+    border: 4px solid var(--black);
+    border-radius: 50%;
+    box-shadow: 3px 3px 0px var(--black);
+    z-index: 2;
+  }
+
+  .timeline-item:hover .timeline-dot {
+    transform: scale(1.3);
+    background: var(--yellow);
+  }
+
+  .time {
+    display: inline-block;
+    background: #fff;
+    border: 3px solid var(--black);
+    box-shadow: 3px 3px 0px var(--black);
+    padding: 4px 14px;
+    font-size: 13px;
+    font-weight: 900;
+    margin-bottom: 12px;
+    transform: rotate(-1deg);
+  }
+
+  .timeline-item h4 {
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .timeline-item p {
+    font-size: 15px;
+    color: #444;
+    font-weight: 700;
+    line-height: 1.7;
+  }
+
+  .exp-desc {
+    background: #fff;
+    border: 3px solid var(--black);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 6px 6px 0px var(--black);
+    margin-bottom: 40px;
+    font-size: 15px;
+    line-height: 1.9;
+    font-weight: 700;
+    color: #333;
+  }
+
+  .exp-desc p { margin-bottom: 12px; }
+  .exp-desc p:last-child { margin-bottom: 0; }
+
+  /* ===== AI 探索 ===== */
+  .ai-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin: 40px 0;
+  }
+
+  .ai-card {
+    background: #fff;
+    border: 4px solid var(--black);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 7px 7px 0px var(--black);
+    transition: all 0.3s;
+    text-align: center;
+  }
+
+  .ai-card:hover {
+    transform: translate(-5px, -5px) rotate(-1deg);
+    box-shadow: 12px 12px 0px rgba(65, 105, 225, 0.3);
+  }
+
+  .ai-card .icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .ai-card h3 {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  .ai-card p {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.7;
+    font-weight: 700;
+  }
+
+  .ai-showcase {
+    background: #fff;
+    border: 4px solid var(--black);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 8px 8px 0px var(--black);
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-top: 32px;
+  }
+
+  .ai-showcase img {
+    width: 280px;
+    height: 380px;
+    object-fit: cover;
+    border: 4px solid var(--black);
+    border-radius: 20px;
+    box-shadow: 6px 6px 0px var(--black);
+    flex-shrink: 0;
+  }
+
+  .ai-showcase .info h3 {
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 16px;
+  }
+
+  .ai-showcase .info p {
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 700;
+    color: #444;
+    margin-bottom: 20px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--yellow);
+    border: 3px solid var(--black);
+    box-shadow: 4px 4px 0px var(--black);
+    padding: 12px 28px;
+    font-size: 16px;
+    font-weight: 900;
+    text-decoration: none;
+    color: var(--black);
+    border-radius: 12px;
+    transition: all 0.2s;
+  }
+
+  .btn:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0px var(--black);
+    background: var(--pink);
+    color: #fff;
+  }
+
+  /* ===== 生活 ===== */
+  .life-content {
+    background: #fff;
+    border: 4px solid var(--black);
+    border-radius: 24px;
+    padding: 48px;
+    box-shadow: 8px 8px 0px var(--black);
+    font-size: 17px;
+    line-height: 2;
+    font-weight: 700;
+  }
+
+  .life-content p { margin-bottom: 20px; }
+  .life-content p:last-child { margin-bottom: 0; }
+
+  /* ===== Footer ===== */
+  footer {
+    background: var(--black);
+    color: #fff;
+    padding: 80px 48px 40px;
+    text-align: center;
+  }
+
+  footer h2 {
+    font-size: 40px;
+    font-weight: 900;
+    margin-bottom: 16px;
+  }
+
+  footer p {
+    font-size: 16px;
+    opacity: 0.8;
+    margin-bottom: 40px;
+    font-weight: 700;
+  }
+
+  .socials {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+
+  .socials a {
+    display: inline-block;
+    background: #fff;
+    color: var(--black);
+    border: 3px solid #fff;
+    box-shadow: 4px 4px 0px rgba(255,255,255,0.3);
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 900;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.2s;
+  }
+
+  .socials a:hover {
+    background: var(--pink);
+    color: #fff;
+    border-color: var(--pink);
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0px rgba(255,255,255,0.2);
+  }
+
+  .copyright {
+    font-size: 13px;
+    opacity: 0.5;
+    font-weight: 700;
+  }
+
+  /* ===== 装饰 ===== */
+  .deco {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.1;
+    font-size: 120px;
+    font-weight: 900;
+    animation: float 6s ease-in-out infinite;
+    user-select: none;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  /* ===== 响应式 ===== */
+  @media (max-width: 768px) {
+    #home { flex-direction: column; text-align: center; gap: 40px; }
+    .hero-text h1 { font-size: 40px; }
+    .hero-photo { width: 260px; height: 320px; }
+    .tag-grid, .ai-grid { grid-template-columns: 1fr; }
+    .ai-showcase { flex-direction: column; }
+    .ai-showcase img { width: 100%; height: auto; }
+    .timeline { padding-left: 40px; }
+    .page { padding: 100px 24px 40px; }
+    .nav { padding: 10px 16px; gap: 4px; font-size: 12px; }
+    .nav .logo { display: none; }
+    .section-title { font-size: 32px; }
+  }
+
+  @media (max-width: 1024px) and (min-width: 769px) {
+    .tag-grid, .ai-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-text h1 { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="deco" style="top:10%;left:5%;">✦</div>
+<div class="deco" style="top:60%;right:5%;animation-delay:2s;">★</div>
+<div class="deco" style="top:30%;right:8%;animation-delay:4s;">◆</div>
+
+<nav class="nav">
+  <span class="logo">HY.</span>
+  <a href="#about">关于</a>
+  <a href="#product">产品</a>
+  <a href="#ai">AI</a>
+  <a href="#life">生活</a>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="page" id="home">
+  <div class="hero-text">
+    <h1>
+      我是 <span class="name">黄莹</span><br>
+      A Product Manager<br>
+      练习时长 <span class="year">0.8 年</span>
+    </h1>
+    <div class="hero-info">
+      北京交通大学 · 物流工程与管理<br>
+      2027届硕士 · 随时到岗
+    </div>
+  </div>
+  <div class="hero-photo-wrap">
+    <img src="profile.jpg" alt="黄莹" class="hero-photo" onerror="this.style.background='#ff69b4';this.style.display='flex';this.style.alignItems='center';this.style.justifyContent='center';this.innerHTML='<span style=font-size:48px>👩‍💻</span>';">
+  </div>
+</section>
+
+<!-- ==================== 01 关于我 ==================== -->
+<section class="page" id="about">
+  <div class="section-num">01</div>
+  <h2 class="section-title">About Me</h2>
+  <div class="section-sub">三个标签认识我</div>
+
+  <p style="font-size:16px;font-weight:700;line-height:1.9;margin-bottom:32px;max-width:800px;">
+    你好，我是黄莹。目前就读于<span class="highlight">北京交通大学物流工程与管理专业</span>，2027年毕业。<br>
+    你可以通过以下三个标签来认识我。每一个标签都代表了我对产品、技术与生活的理解维度。
+  </p>
+
+  <div class="tag-grid">
+    <div class="tag-card">
+      <span class="tag-icon">◈</span>
+      <h3>成熟的产品经理</h3>
+      <p>BC两端产品实习经验，深耕供应链与会员交易链路，从0到1搭建数字化系统。</p>
+    </div>
+    <div class="tag-card">
+      <span class="tag-icon">◇</span>
+      <h3>AI的探索者</h3>
+      <p>善用AI工具快速验证想法，独立开发CHIIKAWA角色测试H5，全流程AI驱动。</p>
+    </div>
+    <div class="tag-card">
+      <span class="tag-icon">○</span>
+      <h3>热爱故事与生活的表达者</h3>
+      <p>以用户视角感知情感，用理性数据与感性共情构建产品体验。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 02 产品 ==================== -->
+<section class="page" id="product">
+  <div class="section-num">02</div>
+  <h2 class="section-title">Product Manager</h2>
+  <div class="section-sub">成熟的产品经理在复杂中寻找秩序</div>
+
+  <div class="exp-desc">
+    <p>我有<span class="highlight">BC两端产品的实习经历</span>。最近一段是在<span class="highlight">美团酒旅创新项目组</span>担任供应链产品经理，我们正在做一个很有意思的尝试：依托美团平台，打造自有中端酒店品牌<span class="highlight">「里白酒店」</span>，开展品牌加盟业务。</p>
+    <p>里白作为新业务，目前的业务现状只能支持主干流程跑通，其他能力还在从1-10搭建。这些直接影响加盟商信任和品牌规模化扩张。供应链这块主要围绕<span class="highlight">「合规与降本」</span>的目标，着重投入供应链数字化系统的建设。</p>
+    <p>基于这个目标，我做了集采商城、供应商系统以及运营中台的预约到货修改、到货时间、信息触达、发票线上化等需求设计与推进，从体验和效率角度降低人工沟通成本与保障订单交付达标。</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <span class="time">2025 — 至今</span>
+      <h4>美团 · 酒旅事业群 · 供应链产品经理</h4>
+      <p>里白酒店品牌加盟业务，负责供应链数字化系统建设，集采商城、供应商系统、运营中台设计。</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--blue);"></div>
+      <span class="time">2024 — 2025</span>
+      <h4>百度 · 爱企查 · 会员交易产品经理</h4>
+      <p>负责会员支付前和中的交易链路精细化运营，达成增收目标并提升产品健康度。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 03 AI ==================== -->
+<section class="page" id="ai">
+  <div class="section-num">03</div>
+  <h2 class="section-title">AI Explorer</h2>
+  <div class="section-sub">AI的探索者用工具延伸想象</div>
+
+  <p style="font-size:16px;font-weight:700;line-height:1.9;margin-bottom:32px;max-width:800px;">
+    我目前也在使用<span class="highlight">AI工具快速验证想法</span>、做有趣的作品。<br>
+    一个代表性的项目是我<span class="highlight">独立开发的CHIIKAWA角色测试H5网页</span>。我利用AI工具组合与低代码技术，独立完成了从创意构思、素材生成到高度还原开发上线的全流程。<br><br>
+    我相信AI不是替代，而是放大。它让一个人也能拥有从前需要一个团队才能实现的创造力。
+  </p>
+
+  <div class="ai-grid">
+    <div class="ai-card">
+      <span class="icon">✦</span>
+      <h3>创意构思</h3>
+      <p>利用AI进行头脑风暴与概念发散，快速锁定产品方向与核心玩法。</p>
+    </div>
+    <div class="ai-card">
+      <span class="icon">✦</span>
+      <h3>素材生成</h3>
+      <p>从视觉素材到文案内容，AI辅助生成并精调，保证风格统一与品质感。</p>
+    </div>
+    <div class="ai-card">
+      <span class="icon">✦</span>
+      <h3>独立开发</h3>
+      <p>结合低代码平台与AI编程助手，独立完成前端开发与上线部署。</p>
+    </div>
+  </div>
+
+  <div class="ai-showcase">
+    <img src="https://ccbj3i.mynocode.host/preview.jpg" alt="CHIIKAWA角色测试" onerror="this.src='';this.style.background='linear-gradient(135deg,#ffd700 0%,#ff69b4 100%)';this.style.display='flex';this.style.alignItems='center';this.style.justifyContent='center';this.innerHTML='<span style=font-size:64px>🐹</span>';">
+    <div class="info">
+      <h3>CHIIKAWA 角色测试 H5</h3>
+      <p>基于 MBTI 和 SBTI 启发，独立开发的趣味心理测试页面。上线3天吸引近 2000 名用户参与，分享率超预期。</p>
+      <a href="https://ccbj3i.mynocode.host/" target="_blank" class="btn">点击体验 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 04 生活 ==================== -->
+<section class="page" id="life">
+  <div class="section-num">04</div>
+  <h2 class="section-title">Storyteller</h2>
+  <div class="section-sub">热爱故事与生活的表达式</div>
+
+  <div class="life-content">
+    <p>我有很多兴趣爱好，这些爱好帮助我从<span class="highlight">用户视角出发</span>。</p>
+    <p>我相信一个好的产品经理，既要有理性的数据判断和逻辑拆解能力，也要有对用户情感有敏锐的<span class="highlight">共情力</span>。</p>
+    <p>生活里的每一次观察、每一本书、每一段对话，最终都会沉淀为对产品体验的直觉。</p>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <h2>Let's Connect</h2>
+  <p>期待与你交流产品、AI，或者任何有趣的想法。</p>
+  <div class="socials">
+    <a href="mailto:huangying202404@163.com">Email</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">GitHub</a>
+  </div>
+  <div class="copyright">© 2026 黄莹. Designed with bold animations.</div>
+</footer>
+
+</body>
+</html>
